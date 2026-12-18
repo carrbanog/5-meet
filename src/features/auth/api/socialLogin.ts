@@ -1,3 +1,8 @@
+/**
+ * 사용하지 않는 코드
+ * 
+ */
+
 import { serverFetch } from "@/lib/api/serverFetch";
 import type { LoginResponse, SocialProvider } from "@/features/auth/type";
 
