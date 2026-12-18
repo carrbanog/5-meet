@@ -19,6 +19,7 @@ const OAUTH_ERROR_MESSAGES: Record<string, string> = {
 export default function OAuthErrorAlert({
   error,
 }: OAuthErrorAlertProps) {
+  console.log("소셜 로그인 에러", error);
   const { openAlert } = useModal();
   const handledErrorRef = useRef<string | null>(null);
 

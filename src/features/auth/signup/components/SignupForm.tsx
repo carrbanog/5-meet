@@ -12,7 +12,7 @@ import { useModal } from "@/contexts/ModalContext";
 import { checkEmail } from "../api/emailCheck";
 import { SignupRequest } from "@/features/auth/type";
 import PasswordInput from "@/components/ui/Form/input/PasswordInput";
-import FormErrorMessage from "@/components/ui/Form/formErrorMessage/FormErrorMessage";
+import FormErrorMessage from "@/components/ui/Form/FormFieldMessage/FormFieldMessage";
 import { useDebouncedTrigger } from "@/lib/hooks/useDebouncedTrigger";
 import { signupAction } from "../actions/signupAction";
 

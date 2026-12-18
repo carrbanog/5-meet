@@ -1,0 +1,184 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { useQueryClient } from "@tanstack/react-query";
+
+import Label from "@/components/ui/Form/label/Label";
+import Input from "@/components/ui/Form/input/Input";
+import Button from "@/components/ui/Button/Button";
+import PasswordInput from "@/components/ui/Form/input/PasswordInput";
+import FormFieldMessage from "@/components/ui/Form/FormFieldMessage/FormFieldMessage";
+import { useModal } from "@/contexts/ModalContext";
+
+import SocialLoginButton2 from "../../components/SocialLoginButton2";
+import { loginRules } from "../../model/authRules";
+import { authKeys } from "../../model/authKeys";
+import { loginAction } from "../actions/loginActions";
+
+import type { LoginRequest } from "@/features/auth/type";
+
+type LoginFormValues = LoginRequest;
+
+interface LoginFormProps {
+  redirect?: string;
+}
+
+export default function LoginForm2({
+  redirect = "/meetings",
+}: LoginFormProps) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { openAlert } = useModal();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm<LoginFormValues>({
+    mode: "onTouched",
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit = async (data: LoginFormValues) => {
+    try {
+      const result = await loginAction(data);
+
+      // 로그인 실패 처리
+      if (!result.success) {
+        openAlert({
+          message: result.message ?? "로그인에 실패했습니다.",
+        });
+        return;
+      }
+
+      // 사용자 정보 확인
+      if (!result.user) {
+        openAlert({
+          message: "사용자 정보를 불러오지 못했습니다.",
+        });
+        return;
+      }
+
+      // 진행 중인 사용자 정보 조회 요청 취소
+      await queryClient.cancelQueries({
+        queryKey: authKeys.me(),
+        exact: true,
+      });
+
+      // 로그인 응답 데이터를 사용자 정보 캐시에 저장
+      queryClient.setQueryData(authKeys.me(), result.user);
+
+      // 로그인 후 목적지로 이동
+      router.replace(redirect);
+      router.refresh();
+    } catch {
+      openAlert({
+        message: "로그인 요청 중 오류가 발생했습니다. 다시 시도해주세요.",
+      });
+    }
+  };
+
+  return (
+    <section
+      className="
+        w-full max-w-[343px] min-h-[746px]
+        rounded-2xl bg-white
+        px-4 py-9
+        min-[744px]:max-w-[568px]
+        min-[744px]:min-h-[756px]
+        min-[744px]:px-10
+      "
+      aria-labelledby="login-title"
+    >
+      <h1
+        id="login-title"
+        className="mb-8 text-center text-lg font-bold text-gray-900"
+      >
+        로그인
+      </h1>
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col gap-2"
+        noValidate
+      >
+        {/* 이메일 영역 */}
+        <div className="flex flex-col">
+          <Label htmlFor="email" required className="mb-2">
+            이메일
+          </Label>
+
+          <Input
+            id="email"
+            type="email"
+            placeholder="이메일을 입력해주세요"
+            autoComplete="email"
+            isError={!!errors.email}
+            {...register("email", loginRules.email)}
+          />
+
+          <FormFieldMessage message={errors.email?.message} />
+        </div>
+
+        {/* 비밀번호 영역 */}
+        <div className="flex flex-col">
+          <Label htmlFor="password" required className="mb-2">
+            비밀번호
+          </Label>
+
+          <PasswordInput
+            id="password"
+            placeholder="비밀번호를 입력해주세요"
+            autoComplete="current-password"
+            isError={!!errors.password}
+            {...register("password", loginRules.password)}
+          />
+
+          <FormFieldMessage message={errors.password?.message} />
+        </div>
+
+        {/* 로그인 버튼 */}
+        <Button
+          type="submit"
+          fullWidth
+          className="mt-4"
+          isLoading={isSubmitting}
+          disabled={!isValid || isSubmitting}
+        >
+          로그인
+        </Button>
+      </form>
+
+      {/* 소셜 로그인 구분선 */}
+      <div className="my-8 flex items-center gap-3" aria-hidden="true">
+        <div className="h-px flex-1 bg-gray-300" />
+        <span className="text-sm text-gray-500">
+          SNS 계정으로 로그인
+        </span>
+        <div className="h-px flex-1 bg-gray-300" />
+      </div>
+
+      {/* 소셜 로그인 */}
+      <div className="flex w-full flex-col gap-3 min-[744px]:flex-row">
+        <SocialLoginButton2 provider="google" redirect={redirect} />
+        <SocialLoginButton2 provider="kakao" redirect={redirect} />
+      </div>
+
+      {/* 회원가입 이동 */}
+      <p className="mt-8 text-center text-sm text-gray-700">
+        같이달램이 처음이신가요?{" "}
+        <Link
+          href="/signup"
+          className="cursor-pointer font-medium text-primary-500 underline underline-offset-2"
+        >
+          회원가입
+        </Link>
+      </p>
+    </section>
+  );
+}
