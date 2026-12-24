@@ -1,50 +1,47 @@
 "use client";
 
 import Link from "next/link";
+import type { AuthState } from "@/features/auth/type";
 
-import { useLogout } from "@/features/auth/logout/hooks/useLogout";
-
-type AuthMenuProps = {
-  user: { name: string } | null | undefined;
-  isPending: boolean;
-  isError: boolean;
+interface AuthMenuProps {
+  authState: AuthState;
   loginHref: string;
-};
+  onLogout: () => void;
+  isLoggingOut: boolean;
+}
 
 export function AuthMenu({
-  user,
-  isPending,
-  isError,
+  authState,
   loginHref,
+  onLogout,
+  isLoggingOut,
 }: AuthMenuProps) {
-  const { logout } = useLogout();
-
-  if (isPending) {
-    return <span className="text-sm text-gray-400">확인 중...</span>;
+  if (authState.status === "pending") {
+    return null;
   }
 
-  if (isError) {
+  if (authState.status === "error") {
     return <span className="text-sm text-red-500">사용자 정보 오류</span>;
   }
 
-  if (user) {
+  if (authState.status === "authenticated") {
     return (
       <div className="hidden items-center gap-3 min-[744px]:flex">
         <Link
           href="/mypage/meetings"
           className="text-sm font-semibold text-gray-700"
         >
-          {user.name}님
+          {authState.user.name}님
         </Link>
 
-        <form action={logout}>
-          <button
-            type="submit"
-            className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
-          >
-            로그아웃
-          </button>
-        </form>
+        <button
+          onClick={onLogout}
+          disabled={isLoggingOut}
+          type="submit"
+          className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+        >
+          로그아웃
+        </button>
       </div>
     );
   }
