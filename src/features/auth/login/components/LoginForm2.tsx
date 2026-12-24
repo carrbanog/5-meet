@@ -72,7 +72,6 @@ export default function LoginForm2({
 
       // 로그인 응답 데이터를 사용자 정보 캐시에 저장
       queryClient.setQueryData(authKeys.me(), result.user);
-
       // 로그인 후 목적지로 이동
       router.replace(redirect);
       router.refresh();

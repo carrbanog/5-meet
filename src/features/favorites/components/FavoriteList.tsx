@@ -46,7 +46,6 @@ export function FavoriteList({
   if (meetings.length === 0) {
     return <EmptyState message="아직 찜한 모임이 없어요." />;
   }
-
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {meetings.map((favorite) => {

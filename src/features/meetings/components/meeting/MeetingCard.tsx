@@ -27,7 +27,6 @@ export function MeetingCard({ meeting }: MeetingCardProps) {
     capacity,
     participantCount,
   } = meeting;
-  console.log("meeting", meeting);
   const date = new Date(dateTime);
   const formattedDate = `${date.getMonth() + 1}월 ${date.getDate()}일`;
 
