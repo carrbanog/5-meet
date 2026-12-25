@@ -3,53 +3,12 @@ import type {
   MeetingsResponse,
   MeetingListParams,
 } from "@/features/meetings/types/meetings";
+import { createMeetingSearchParams } from "./createMeetingSearchParams";
 
-export async function getMeetings({
-  keyword,
-  cursor,
-  size = 20,
-  type,
-  region,
-  dateStart,
-  dateEnd,
-  sortBy,
-  sortOrder,
-}: MeetingListParams): Promise<MeetingsResponse> {
-  const searchParams = new URLSearchParams();
-
-  searchParams.set("size", String(size));
-
-  if (keyword) {
-    searchParams.set("keyword", keyword);
-  }
-
-  if (cursor) {
-    searchParams.set("cursor", cursor);
-  }
-
-  if (type) {
-    searchParams.set("type", type);
-  }
-
-  if (region) {
-    searchParams.set("region", region);
-  }
-
-  if (dateStart) {
-    searchParams.set("dateStart", dateStart);
-  }
-
-  if (dateEnd) {
-    searchParams.set("dateEnd", dateEnd);
-  }
-
-  if (sortBy) {
-    searchParams.set("sortBy", sortBy);
-  }
-
-  if (sortOrder) {
-    searchParams.set("sortOrder", sortOrder);
-  }
+export async function getMeetings(
+  params: MeetingListParams,
+): Promise<MeetingsResponse> {
+  const searchParams = createMeetingSearchParams(params);
 
   return api.get("/meetings", { searchParams }).json<MeetingsResponse>();
 }
