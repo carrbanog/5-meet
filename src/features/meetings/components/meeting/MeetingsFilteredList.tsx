@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Filter } from "@/components/ui/Filter/Filter";
 import { InfiniteMeetingList } from "./InfiniteMeetingList";
-import type { MeetingFilters } from "@/lib/types/meeting";
+import type { MeetingFilters } from "@/features/meetings/types/meetings"
 
 interface MeetingsFilteredListProps {
   keyword?: string;

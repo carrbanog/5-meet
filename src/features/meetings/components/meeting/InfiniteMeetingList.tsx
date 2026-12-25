@@ -7,7 +7,7 @@ import { MeetingCardListSkeleton } from "./MeetingCardListSkeleton";
 import { useMeetingsInfiniteQuery } from "../../hooks/useMeetingsInfiniteQuery";
 import { useInfiniteScrollTrigger } from "@/lib/hooks/useInfiniteScrollTrigger";
 
-import type { MeetingFilters } from "@/lib/types/meeting";
+import type { MeetingFilters } from "@/features/meetings/types/meetings";
 
 interface InfiniteMeetingListProps {
   keyword?: string;

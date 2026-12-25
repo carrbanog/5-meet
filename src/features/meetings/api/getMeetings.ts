@@ -1,18 +1,8 @@
 import { api } from "@/lib/api/api";
-import type { MeetingsResponse } from "@/features/meetings/types/meetings"
-
-interface GetMeetingsParams {
-  keyword?: string;
-  cursor?: string;
-  size?: number;
-
-  type?: string;
-  region?: string;
-  dateStart?: string;
-  dateEnd?: string;
-  sortBy?: "registrationEnd";
-  sortOrder?: "asc" | "desc";
-}
+import type {
+  MeetingsResponse,
+  MeetingListParams,
+} from "@/features/meetings/types/meetings";
 
 export async function getMeetings({
   keyword,
@@ -24,7 +14,7 @@ export async function getMeetings({
   dateEnd,
   sortBy,
   sortOrder,
-}: GetMeetingsParams): Promise<MeetingsResponse> {
+}: MeetingListParams): Promise<MeetingsResponse> {
   const searchParams = new URLSearchParams();
 
   searchParams.set("size", String(size));
@@ -61,7 +51,5 @@ export async function getMeetings({
     searchParams.set("sortOrder", sortOrder);
   }
 
-  return api
-    .get("/meetings", { searchParams })
-    .json<MeetingsResponse>();
+  return api.get("/meetings", { searchParams }).json<MeetingsResponse>();
 }
