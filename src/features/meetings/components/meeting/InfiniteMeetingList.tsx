@@ -31,7 +31,6 @@ export function InfiniteMeetingList({
     fetchNextPage,
     refetch,
   } = useMeetingsInfiniteQuery(keyword, filters);
-
   // 다음 페이지 요청을 위한 스크롤 감지
   const continuationRef = useInfiniteScrollTrigger({
     enabled: hasNextPage && !isFetchingNextPage && !isFetchNextPageError,

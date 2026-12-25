@@ -43,5 +43,13 @@ export interface EmailCheckResponse {
   available: boolean;
 }
 
-// 소셜 로그인 
+// 소셜 로그인
 export type SocialProvider = "kakao" | "google";
+
+
+// 판별 유니온을 활용한 인증 상태 관리
+export type AuthState =
+  | { status: "pending" }
+  | { status: "authenticated"; user: User }
+  | { status: "unauthenticated" }
+  | { status: "error" };

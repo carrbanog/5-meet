@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -6,21 +5,26 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "./constants";
+import type { AuthState } from "@/features/auth/type";
 
-import { useLogout } from "@/features/auth/logout/hooks/useLogout";
-import type { User } from "@/features/auth/type";
-
-interface MobileMenuProps {
-  user: User | null;
+interface AuthMenuProps {
+  authState: AuthState;
+  loginHref: string;
+  onLogout: () => void;
+  isLoggingOut: boolean;
 }
 
-export function MobileMenu({ user }: MobileMenuProps) {
+export function MobileMenu({
+  authState,
+  loginHref,
+  onLogout,
+  isLoggingOut,
+}: AuthMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const { logout } = useLogout();
 
   useEffect(() => {
     if (!isOpen || !menuRef.current) return;
@@ -51,9 +55,14 @@ export function MobileMenu({ user }: MobileMenuProps) {
     }
 
     const getFocusable = () =>
-      Array.from(menu.querySelectorAll<HTMLElement>(
-        'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])',
-      )).filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      Array.from(
+        menu.querySelectorAll<HTMLElement>(
+          'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (element) =>
+          element.tabIndex >= 0 && element.getClientRects().length > 0,
+      );
     const focusFirst = () => (getFocusable()[0] ?? menu).focus();
     focusFirst();
 
@@ -78,7 +87,8 @@ export function MobileMenu({ user }: MobileMenuProps) {
       }
     };
     const handleFocusIn = (event: FocusEvent) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) focusFirst();
+      if (event.target instanceof Node && !menu.contains(event.target))
+        focusFirst();
     };
     const media = window.matchMedia("(min-width: 744px)");
     const handleDesktop = () => {
@@ -93,7 +103,9 @@ export function MobileMenu({ user }: MobileMenuProps) {
       media.removeEventListener("change", handleDesktop);
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("focusin", handleFocusIn);
-      backgroundElements.forEach((inert, element) => { element.inert = inert; });
+      backgroundElements.forEach((inert, element) => {
+        element.inert = inert;
+      });
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.overflow = previousRootOverflow;
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
@@ -102,7 +114,7 @@ export function MobileMenu({ user }: MobileMenuProps) {
 
   const handleLogout = async () => {
     setIsOpen(false);
-    await logout();
+    onLogout();
   };
 
   const isActivePath = (href: string) =>
@@ -190,7 +202,7 @@ export function MobileMenu({ user }: MobileMenuProps) {
           })}
 
           {/* 마이페이지 */}
-          {user && (
+          {authState.status === "authenticated" && (
             <li>
               <Link
                 href="/mypage/meetings"
@@ -214,17 +226,18 @@ export function MobileMenu({ user }: MobileMenuProps) {
 
         {/* 하단 로그인 / 로그아웃 */}
         <div className="mt-auto flex justify-end pb-9">
-          {user ? (
+          {authState.status === "authenticated" ? (
             <button
               type="button"
               onClick={handleLogout}
+              disabled={isLoggingOut}
               className="text-sm text-gray-400 transition-colors hover:text-gray-700"
             >
               로그아웃
             </button>
           ) : (
             <Link
-              href="/login"
+              href={loginHref}
               onClick={() => setIsOpen(false)}
               className="text-sm text-gray-400 transition-colors hover:text-gray-700"
             >

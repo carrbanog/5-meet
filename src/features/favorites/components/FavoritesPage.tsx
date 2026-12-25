@@ -174,7 +174,6 @@ export function FavoritesPage() {
 
     deleteFavoriteMutation.mutate(meetingId);
   };
-
   return (
     <main className="min-h-screen bg-[#f5f7f8]">
       <div className="mx-auto w-full max-w-[1060px] px-5 pb-16 pt-10 md:px-8 md:pt-14">

@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const session = await hasSession();
   return (
     <html
       lang="ko"
@@ -33,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-gray-50">
         <Providers>
           <div className="flex min-h-screen flex-col">
-            <GNB hasSession={session} />
+            <GNB />
 
             <KakaoShareScript />
 

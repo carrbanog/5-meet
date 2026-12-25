@@ -22,6 +22,8 @@ export async function handleOAuthCallback(
   const { searchParams } = request.nextUrl;
 
   const code = searchParams.get("code");
+  
+  // 구글/카카오에서 돌아온 이 로그인 요청이 우리가 보낸 본인 요청이 맞는지 확인하는 CSRF 방어영 코드
   const returnedState = searchParams.get("state");
   const error = searchParams.get("error");
 
