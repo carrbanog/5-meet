@@ -4,7 +4,6 @@ import { DesktopMenu } from "./DesktopMenu";
 import { Suspense } from "react";
 import GNBAuthSection from "./GNBAuthSection";
 
-
 export default function GNB() {
   return (
     <header className="relative w-full bg-[#f5f7f8]">
@@ -21,7 +20,9 @@ export default function GNB() {
         <DesktopMenu />
 
         <div className="ml-auto flex items-center gap-3">
-          <Suspense fallback={"null"}>
+          <Suspense
+            fallback={null}
+          >
             <GNBAuthSection />
           </Suspense>
         </div>
