@@ -4,22 +4,18 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { getMeetings } from "@/features/meetings/api/getMeetings";
 import type { MeetingFilters } from "@/features/meetings/types/meetings";
-
-export function useMeetingsInfiniteQuery(
-  keyword?: string,
-  filters: MeetingFilters = {},
-) {
+import { meetingKeys } from "@/features/meetings/model/meetingKeys";
+export function useMeetingsInfiniteQuery(filters: MeetingFilters = {}) {
   return useInfiniteQuery({
-    queryKey: ["meetings", "infinite", keyword ?? "", filters],
+    queryKey: meetingKeys.infinite(filters),
 
     initialPageParam: null as string | null,
 
     queryFn: ({ pageParam }) =>
       getMeetings({
-        keyword,
+        ...filters,
         cursor: pageParam ?? undefined,
         size: 20,
-        ...filters,
       }),
 
     getNextPageParam: (lastPage) => {

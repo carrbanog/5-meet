@@ -1,25 +1,5 @@
-import {
-  GetMeetingsParams,
-  PaginationParmas,
-} from "@/features/meetingDetail/types/meetingDetail";
 
-export const meetingKeys = {
-  all: ["meetings"] as const,
-
-  detail: (meetingId: number) =>
-    [...meetingKeys.all, "detail", meetingId] as const,
-
-  participants: (meetingId: number, params?: PaginationParmas) =>
-    [...meetingKeys.detail(meetingId), "participants", params] as const,
-
-  recommended: (meetingId: number) =>
-    [...meetingKeys.detail(meetingId), "recommended"] as const,
-
-  list: (params: GetMeetingsParams) =>
-    [...meetingKeys.all, "list", params] as const,
-
-  popular: (size?: number) => [...meetingKeys.all, "popular", size] as const,
-};
+// meetingsKey를 feature로 위치 수정
 
 export const reviewKeys = {
   all: ["reviews"] as const,

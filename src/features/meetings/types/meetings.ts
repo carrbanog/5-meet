@@ -49,7 +49,7 @@ export interface MeetingsResponse {
 
 // 모임 찾기 검색 및 필터 조건
 export interface MeetingFilters {
-  keyword?: string;
+  keyword?: string; //검색어
   type?: string;
   region?: string;
   dateStart?: string;

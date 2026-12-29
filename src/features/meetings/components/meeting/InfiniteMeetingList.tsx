@@ -10,13 +10,11 @@ import { useInfiniteScrollTrigger } from "@/lib/hooks/useInfiniteScrollTrigger";
 import type { MeetingFilters } from "@/features/meetings/types/meetings";
 
 interface InfiniteMeetingListProps {
-  keyword?: string;
   filters?: MeetingFilters;
   className?: string;
 }
 
 export function InfiniteMeetingList({
-  keyword,
   filters,
   className = "px-8 md:px-6",
 }: InfiniteMeetingListProps) {
@@ -30,7 +28,7 @@ export function InfiniteMeetingList({
     isFetchNextPageError,
     fetchNextPage,
     refetch,
-  } = useMeetingsInfiniteQuery(keyword, filters);
+  } = useMeetingsInfiniteQuery(filters);
   // 다음 페이지 요청을 위한 스크롤 감지
   const continuationRef = useInfiniteScrollTrigger({
     enabled: hasNextPage && !isFetchingNextPage && !isFetchNextPageError,

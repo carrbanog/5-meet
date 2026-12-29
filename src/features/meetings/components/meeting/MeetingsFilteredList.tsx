@@ -23,25 +23,31 @@ export function MeetingsFilteredList({ keyword }: MeetingsFilteredListProps) {
     setDateEnd(nextDateEnd);
   };
 
+  // 검색어와 필터 조건을 하나의 객체로 관리합니다.
   const filters: MeetingFilters = {
+    ...(keyword && { keyword }),
+
     ...(selectedCategory !== "전체" && {
       type: selectedCategory,
     }),
+
     ...(selectedRegion !== "all" && {
       region: selectedRegion,
     }),
+
     ...(dateStart && {
       dateStart: toStartOfDay(dateStart),
     }),
+
     ...(dateEnd && {
       dateEnd: toEndOfDay(dateEnd),
     }),
+
     ...(isUrgent && {
       sortBy: "registrationEnd",
       sortOrder: "asc",
     }),
   };
-
   return (
     <>
       <div className="px-4 md:px-6">
@@ -61,7 +67,6 @@ export function MeetingsFilteredList({ keyword }: MeetingsFilteredListProps) {
       <InfiniteMeetingList
         // 검색 조건마다 인스턴스를 분리해 이전 요청의 잠금이 유지되지 않도록 합니다.
         key={JSON.stringify([keyword ?? "", filters])}
-        keyword={keyword}
         filters={filters}
       />
     </>
