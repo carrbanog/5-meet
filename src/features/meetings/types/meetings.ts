@@ -58,6 +58,16 @@ export interface MeetingFilters {
   sortOrder?: "asc" | "desc";
 }
 
+// 브라우저 URL에서 관리하는 모임 검색 및 필터 조건
+export interface MeetingSearchParams {
+  keyword?: string;
+  type?: string;
+  region?: string;
+  dateStart?: string;
+  dateEnd?: string;
+  sort?: "urgent";
+}
+
 // 모임 찾기 목록 API 요청 파라미터
 export interface MeetingListParams extends MeetingFilters {
   cursor?: string;
