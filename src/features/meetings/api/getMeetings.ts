@@ -1,67 +1,18 @@
+/** 
+ * 클라이언트 컴포넌트에서 사용할 모임 찾기 api
+ * 첫 렌더링은 서버컴포넌트로 요청하고 그 이후 무한스크롤 시 이 api를 통해 요청
+*/
+
 import { api } from "@/lib/api/api";
-import type { MeetingsResponse } from "@/features/meetings/types/meetings"
+import type {
+  MeetingsResponse,
+  MeetingListParams,
+} from "@/features/meetings/types/meetings";
+import { createMeetingSearchParams } from "./createMeetingSearchParams";
 
-interface GetMeetingsParams {
-  keyword?: string;
-  cursor?: string;
-  size?: number;
-
-  type?: string;
-  region?: string;
-  dateStart?: string;
-  dateEnd?: string;
-  sortBy?: "registrationEnd";
-  sortOrder?: "asc" | "desc";
-}
-
-export async function getMeetings({
-  keyword,
-  cursor,
-  size = 20,
-  type,
-  region,
-  dateStart,
-  dateEnd,
-  sortBy,
-  sortOrder,
-}: GetMeetingsParams): Promise<MeetingsResponse> {
-  const searchParams = new URLSearchParams();
-
-  searchParams.set("size", String(size));
-
-  if (keyword) {
-    searchParams.set("keyword", keyword);
-  }
-
-  if (cursor) {
-    searchParams.set("cursor", cursor);
-  }
-
-  if (type) {
-    searchParams.set("type", type);
-  }
-
-  if (region) {
-    searchParams.set("region", region);
-  }
-
-  if (dateStart) {
-    searchParams.set("dateStart", dateStart);
-  }
-
-  if (dateEnd) {
-    searchParams.set("dateEnd", dateEnd);
-  }
-
-  if (sortBy) {
-    searchParams.set("sortBy", sortBy);
-  }
-
-  if (sortOrder) {
-    searchParams.set("sortOrder", sortOrder);
-  }
-
-  return api
-    .get("/meetings", { searchParams })
-    .json<MeetingsResponse>();
+export async function getMeetings(
+  params: MeetingListParams,
+): Promise<MeetingsResponse> {
+  const searchParams = createMeetingSearchParams(params);
+  return api.get("/meetings", { searchParams }).json<MeetingsResponse>();
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
-import { meetingKeys } from "@/lib/queryKeys";
+import { meetingKeys } from "@/features/meetings/model/meetingKeys";
 import { joinedMeetingsQueryKeys } from "./useJoinedMeetingsQuery";
 import type { JoinedMeetingsResponse } from "../types";
 import type { MyMeetingActionLock } from "./useMyMeetingActionLock";

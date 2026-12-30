@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
-import { meetingKeys } from "@/lib/queryKeys";
+import { meetingKeys } from "@/features/meetings/model/meetingKeys";
 import { joinedMeetingsQueryKeys } from "../../my-meetings/hooks/useJoinedMeetingsQuery";
 import { createdMeetingsQueryKeys } from "./useCreatedMeetingsQuery";
 import type { CreatedMeeting, CreatedMeetingsResponse } from "../types";

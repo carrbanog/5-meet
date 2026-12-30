@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { showToast } from "@/components/ui/Sonner";
-import { meetingKeys } from "@/lib/queryKeys";
+import { meetingKeys } from "@/features/meetings/model/meetingKeys"
 import { addFavorite } from "@/features/favorites/api/addFavorite";
 import { deleteFavorite } from "@/features/favorites/api/deleteFavorite";
 import type { MeetingFront } from "@/features/meetingDetail/types/meetingDetail";

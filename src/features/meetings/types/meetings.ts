@@ -47,6 +47,23 @@ export interface MeetingsResponse {
   nextCursor: string | null;
 }
 
+// 모임 찾기 검색 및 필터 조건
+export interface MeetingFilters {
+  keyword?: string; //검색어
+  type?: string;
+  region?: string;
+  dateStart?: string;
+  dateEnd?: string;
+  sortBy?: "registrationEnd";
+  sortOrder?: "asc" | "desc";
+}
+
+// 모임 찾기 목록 API 요청 파라미터
+export interface MeetingListParams extends MeetingFilters {
+  cursor?: string;
+  size?: number;
+}
+
 //-----------------------------------------
 
 // 모임 목록 조회 파라미터
